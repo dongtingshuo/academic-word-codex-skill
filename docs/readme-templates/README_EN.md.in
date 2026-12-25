@@ -9,6 +9,12 @@
 [![License: MIT (original code)](https://img.shields.io/badge/license-MIT%20(original%20code)-315b4a.svg)](LICENSE)
 [![Output DOCX](https://img.shields.io/badge/Output-DOCX-185ABD)](#generated-output)
 
+![Platform](https://img.shields.io/badge/Platform-Codex%20Skill-334155?style=flat)
+![Format](https://img.shields.io/badge/Format-OOXML-334155?style=flat)
+![Citations](https://img.shields.io/badge/Citations-GB%2FT%207714--2015-334155?style=flat)
+![Modes](https://img.shields.io/badge/Modes-Draft%20%2F%20Format-334155?style=flat)
+[![Validation](https://img.shields.io/badge/Validation-DOCX%20structure%20%2F%20masters-334155?style=flat)](.github/workflows/validate.yml)
+
 {{summaryEn}}
 
 > **This skill is not limited to Huazhong University of Science and Technology.** The default mode is a school-neutral course report suitable for other universities, training courses, lab reports, and general academic reports. HUST thesis formatting is an optional mode that must be explicitly selected.

@@ -9,6 +9,12 @@
 [![License: MIT (original code)](https://img.shields.io/badge/license-MIT%20(original%20code)-315b4a.svg)](LICENSE)
 [![Output DOCX](https://img.shields.io/badge/Output-DOCX-185ABD)](#生成效果)
 
+![Platform](https://img.shields.io/badge/Platform-Codex%20Skill-334155?style=flat)
+![Format](https://img.shields.io/badge/Format-OOXML-334155?style=flat)
+![Citations](https://img.shields.io/badge/Citations-GB%2FT%207714--2015-334155?style=flat)
+![Modes](https://img.shields.io/badge/Modes-Draft%20%2F%20Format-334155?style=flat)
+[![Validation](https://img.shields.io/badge/Validation-DOCX%20structure%20%2F%20masters-334155?style=flat)](.github/workflows/validate.yml)
+
 面向中文论文、学位论文和课程报告的 Codex Skill。它把用户提供的题目、材料、引用和现有 Word 文档整理为可提交的 `.docx`，并通过结构检查与逐页渲染控制排版质量。
 
 > **不限华中科技大学使用。** 默认模式是无校名限制的通用课程报告，适用于其他高校、培训课程、实验报告和一般学术报告。华科论文只是一个必须由用户明确选择的可选模式。
