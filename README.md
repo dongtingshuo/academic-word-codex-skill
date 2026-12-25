@@ -1,12 +1,13 @@
 # Academic Word Codex Skill
 
-[![Docs](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml)
+[![Docs](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml)
 
 [English](README_EN.md)
 
-[![Validate skill](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml)
+[![Validate skill](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-315b4a.svg)](https://www.python.org/)
 [![License: MIT (original code)](https://img.shields.io/badge/license-MIT%20(original%20code)-315b4a.svg)](LICENSE)
+[![Output DOCX](https://img.shields.io/badge/Output-DOCX-185ABD)](#生成效果)
 
 面向中文论文、学位论文和课程报告的 Codex Skill。它把用户提供的题目、材料、引用和现有 Word 文档整理为可提交的 `.docx`，并通过结构检查与逐页渲染控制排版质量。
 
