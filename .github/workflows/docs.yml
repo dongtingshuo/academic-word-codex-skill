@@ -1,0 +1,102 @@
+name: Generate project documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/project-docs.json'
+      - 'docs/readme-templates/**'
+      - 'scripts/render_project_docs.py'
+      - '.github/workflows/docs.yml'
+      - 'README*.md'
+      - 'docs/generated/**'
+      - 'hf-space/README.md'
+      - 'hf-models/*/README.md'
+  pull_request:
+    paths:
+      - 'docs/project-docs.json'
+      - 'docs/readme-templates/**'
+      - 'scripts/render_project_docs.py'
+      - '.github/workflows/docs.yml'
+      - 'README*.md'
+      - 'docs/generated/**'
+      - 'hf-space/README.md'
+      - 'hf-models/*/README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Render and validate documents without publishing
+        run: |
+          python scripts/render_project_docs.py
+          python scripts/render_project_docs.py --check
+
+  update:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Regenerate tracked documentation safely
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          # A newer push supersedes this run; its own workflow will render.
+          if [ "$(git rev-parse HEAD)" != "$EVENT_SHA" ]; then
+            echo "Branch advanced; skipping obsolete write."
+            exit 0
+          fi
+          outputs=$(mktemp)
+          python scripts/render_project_docs.py --list-outputs > "$outputs"
+          while IFS= read -r output; do
+            git ls-files --error-unmatch -- "$output" >/dev/null
+          done < "$outputs"
+          python scripts/render_project_docs.py
+          python scripts/render_project_docs.py --check
+          # Never silently overwrite a direct manual change to an output.
+          while IFS= read -r output; do
+            if ! git diff --quiet -- "$output"; then
+              if [ "$EVENT_NAME" = push ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null && ! git diff --quiet "$BEFORE_SHA" "$EVENT_SHA" -- "$output"; then
+                echo "Generated output was edited directly: $output"
+                echo "Move edits to its source template, then regenerate."
+                exit 1
+              fi
+              git add -- "$output"
+            fi
+          done < "$outputs"
+          if git diff --cached --quiet; then
+            echo "Documentation already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: regenerate platform documentation"
+          git push origin HEAD:refs/heads/main

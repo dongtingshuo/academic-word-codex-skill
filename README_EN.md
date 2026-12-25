@@ -1,5 +1,7 @@
 # Academic Word Codex Skill
 
+[![Docs](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml)
+
 [中文](README.md)
 
 [![Validate skill](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml)
@@ -129,3 +131,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting code, template, or doc
 The public repository does not contain the original 72-page sample manuscript, QQ contact details, NoteExpress data, or Visio/OLE objects. `style-authority.dotx` retains only the styles and settings required by the builder.
 
 Formatting provenance traces to [liuweifly/hust-thesis-word](https://github.com/liuweifly/hust-thesis-word). The upstream repository does not declare a license. This repository's MIT license applies only to original code, configuration, and documentation; it excludes the sanitized template and derived masters. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The retained 2016 format is not a claim of current official HUST compliance; always follow the latest institutional requirements.
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)

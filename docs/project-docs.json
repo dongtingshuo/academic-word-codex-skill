@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "values": {
+    "title": "Academic Word Codex Skill",
+    "summaryZh": "面向中文论文、学位论文和课程报告的 Codex Skill。它把用户提供的题目、材料、引用和现有 Word 文档整理为可提交的 `.docx`，并通过结构检查与逐页渲染控制排版质量。",
+    "summaryEn": "A Codex skill for Chinese academic papers, theses, and course reports. It turns user-supplied topics, evidence, citations, assets, and existing Word documents into submission-ready `.docx` files with structural validation and page-by-page visual QA."
+  },
+  "outputs": [
+    {
+      "template": "docs/readme-templates/README.md.in",
+      "output": "README.md"
+    },
+    {
+      "template": "docs/readme-templates/README_EN.md.in",
+      "output": "README_EN.md"
+    }
+  ]
+}

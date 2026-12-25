@@ -1,5 +1,7 @@
 # Academic Word Codex Skill
 
+[![Docs](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/docs.yml)
+
 [English](README_EN.md)
 
 [![Validate skill](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/dongtingshuo/academic-word-codex-skill/actions/workflows/validate.yml)
@@ -129,3 +131,5 @@ Microsoft Word 是最终字段刷新与提交检查的优先环境；LibreOffice
 公开仓库不包含原始 72 页示例论文、QQ、NoteExpress 数据或 Visio/OLE 对象。`style-authority.dotx` 只保留生成所需的样式和设置。
 
 格式来源可追溯至 [liuweifly/hust-thesis-word](https://github.com/liuweifly/hust-thesis-word)。上游仓库未声明许可证；本仓库的 MIT 许可仅覆盖原创代码、配置和文档，不覆盖净化模板及其衍生母版。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。该 2016 模板不是对华中科技大学现行官方要求的声明，提交前应以最新院系规定为准。
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)
